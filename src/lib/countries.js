@@ -57,7 +57,7 @@ const C = {
   NCA: ['尼加拉瓜', 'ni'], NED: ['荷蘭', 'nl'], NEP: ['尼泊爾', 'np'], NFI: ['諾福克島', 'nf'],
   NFK: ['諾福克島', 'nf'], NGA: ['奈及利亞', 'ng'], NGR: ['奈及利亞', 'ng'], NIG: ['尼日', 'ne'],
   NIR: ['北愛爾蘭', 'gb-nir'], NIU: ['紐埃', 'nu'], NOR: ['挪威', 'no'], NRH: ['北羅德西亞', null],
-  NRU: ['諾魯', 'nr'], NZL: ['紐西蘭', 'nz'], OAR: ['俄羅斯奧運選手', null], OMA: ['阿曼', 'om'],
+  NRU: ['諾魯', 'nr'], NZL: ['紐西蘭', 'nz'], OAR: ['俄羅斯奧運選手', null], OMA: ['阿曼', 'om'], OMN: ['阿曼', 'om'],
   PAK: ['巴基斯坦', 'pk'], PAN: ['巴拿馬', 'pa'], PAR: ['巴拉圭', 'py'], PER: ['秘魯', 'pe'],
   PHI: ['菲律賓', 'ph'], PLE: ['巴勒斯坦', 'ps'], PNG: ['巴布亞紐幾內亞', 'pg'], POL: ['波蘭', 'pl'],
   POR: ['葡萄牙', 'pt'], PRK: ['北韓', 'kp'], PUR: ['波多黎各', 'pr'], QAT: ['卡達', 'qa'],
@@ -92,6 +92,7 @@ const LINEAGE = {
   BIR: 'MYA', CEY: 'SRI', MAL: 'MAS', ZAI: 'COD', COG: 'CGO', UAR: 'EGY', VOL: 'BUR',
   BGU: 'GUY', BHK: 'BIZ', GGY: 'GUE', IRE: 'IRL', NRH: 'ZAM', SRH: 'ZIM', LIB: 'LBN',
   OAR: 'RUS', RAU: 'EGY',
+  OMN: 'OMA', // 維基 2026 亞運獎牌表用 OMN，歷屆都用 OMA
 }
 
 /** 前身國家（不歸併，只在國家頁列出供參考） */

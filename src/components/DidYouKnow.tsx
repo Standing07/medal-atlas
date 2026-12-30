@@ -27,7 +27,7 @@ export default function DidYouKnow({ facts }: { facts: Fact[] }) {
   return (
     <section className="rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white p-5 shadow-sm">
       <div className="flex items-center justify-between gap-2">
-        <h2 className="font-bold text-amber-900">💡 你知道嗎？</h2>
+        <h2 className="font-bold text-amber-900">你知道嗎？</h2>
         <span className="text-xs text-amber-800/70">
           第 {(i % deck.length) + 1} / {deck.length} 張
         </span>
@@ -48,7 +48,7 @@ export default function DidYouKnow({ facts }: { facts: Fact[] }) {
         onClick={draw}
         className="mt-3 rounded-full bg-amber-500 px-4 py-1.5 text-sm font-medium text-white shadow-sm hover:bg-amber-600"
       >
-        🔄 再抽一張
+        再抽一張
       </button>
     </section>
   )

@@ -1,4 +1,5 @@
 import { canonical, nameOf, flagOf } from './countries.js'
+import { eventPhase } from './phase'
 
 export type Row = [code: string, gold: number, silver: number, bronze: number, flags?: string]
 
@@ -74,7 +75,14 @@ function loadJson<T>(path: string): Promise<T> {
   }
   return cache.get(path) as Promise<T>
 }
-export const loadMedals = () => loadJson<MedalsData>('medals.json')
+/** 資料檔的 live 標記不會自己退場，載入時依賽事是否結束修正，全站（賽事頁、選單、冷知識）才會一致 */
+export const loadMedals = () =>
+  loadJson<MedalsData>('medals.json').then((d) => {
+    for (const s of d.series)
+      for (const e of s.editions)
+        if (e.live && eventPhase({ firstDay: d.live.firstDay, asOf: e.src.ts, goldsAwarded: 0, totalEvents: 0 }).phase === 'review') e.live = false
+    return d
+  })
 
 /** 分項（依運動）獎牌：editions[`${series}-${year}`][sportId] = 各國列 */
 export interface SportsData {

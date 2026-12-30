@@ -94,7 +94,7 @@ export default function Explore() {
       .sort((a, b) => (a.key === 'TPE' ? -1 : b.key === 'TPE' ? 1 : a.name.localeCompare(b.name, 'zh-Hant')))
   }, [data])
 
-  if (!data) return <p className="py-20 text-center text-stone-500">載入中…</p>
+  if (!data) return <p className="py-20 text-stone-500">載入中…</p>
   const series = data.series.find((s) => s.id === filters.g) ?? data.series[0]
   const edition = filters.y ? series.editions.find((e) => e.year === filters.y) : undefined
   const sportList = sports ? sportsInSeries(sports, series, edition?.year) : []
@@ -382,7 +382,7 @@ function CoverageNote({ ratio, live }: { ratio?: number; live?: boolean }) {
   return (
     <p className="mt-2 text-xs text-stone-500">
       分項資料取自維基百科各運動頁面，加總涵蓋本屆 {pct(ratio)} 的獎牌
-      {live ? '；進行中賽事的各運動頁更新較慢，會比總表少一些' : '；差額多半是禁藥改判後只更新在總表的獎牌'}。
+      {live ? '；進行中賽事的各運動頁更新較慢，會比總表少一些' : live === false ? '' : '；差額多半是禁藥改判後只更新在總表的獎牌'}。
     </p>
   )
 }
@@ -576,9 +576,9 @@ function CountryView({
         {key === 'TPE' ? (
           <TaiwanNote />
         ) : (
-          (names.length > 1 || preds.length > 0) && (
+          (new Set(names.map((n) => n.name)).size > 1 || preds.length > 0) && (
             <p className="text-sm text-stone-700">
-              {names.length > 1 && (
+              {new Set(names.map((n) => n.name)).size > 1 && (
                 <>
                   <b>名稱：</b>
                   {[...new Map(names.map((n) => [n.name, n])).values()].map((n) => `${n.name}（${n.from}${n.to !== n.from ? `–${n.to}` : ''}）`).join(' → ')}
@@ -586,7 +586,7 @@ function CountryView({
               )}
               {preds.length > 0 && (
                 <span className="text-stone-500">
-                  {names.length > 1 ? '；' : ''}前身：{preds.map((p) => nameOf(p)).join('、')}（不併入）
+                  {new Set(names.map((n) => n.name)).size > 1 ? '；' : ''}前身：{preds.map((p) => nameOf(p)).join('、')}（不併入）
                 </span>
               )}
             </p>
@@ -719,7 +719,7 @@ function CountryView({
                       <button className="text-left hover:underline" onClick={() => setFilters({ ...f, y: e.year })}>
                         {editionLabel(series.id, e, false)}
                       </button>
-                      {row && row.code !== key && <span className="ml-1 text-xs text-stone-500">（以「{row.name}」參賽）</span>}
+                      {row && row.code !== key && row.name !== name && <span className="ml-1 text-xs text-stone-500">（以「{row.name}」參賽）</span>}
                       {row?.corrected && <span className="ml-1 text-xs text-amber-700">✎ 依官方紀錄更正</span>}
                     </td>
                     {row ? (
@@ -803,7 +803,7 @@ function SportView({ series, sports, f, setFilters }: { series: Series; sports?:
             <thead className="border-b border-stone-200 text-xs text-stone-500">
               <tr>
                 <th className="px-2 py-2 text-left font-medium">屆次</th>
-                <th className="px-2 py-2 text-left font-medium">🥇 金</th>
+                <th className="px-2 py-2 text-left font-medium">金</th>
                 <th className="px-2 py-2 text-left font-medium">🥈 銀</th>
                 <th className="px-2 py-2 text-left font-medium">🥉 銅</th>
               </tr>

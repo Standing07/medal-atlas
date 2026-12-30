@@ -13,14 +13,14 @@ export function editionXAxis(editions: Ed[]): EChartsOption['xAxis'] {
     type: 'value',
     min: years[0] - 2,
     max: years[years.length - 1] + 2,
-    axisLine: { show: true, onZero: false, lineStyle: { color: '#78716c', width: 1 } },
-    axisTick: { show: true, customValues: years, length: 4, lineStyle: { color: '#78716c' } },
+    axisLine: { show: true, onZero: false, lineStyle: { color: '#806c50', width: 1 } },
+    axisTick: { show: true, customValues: years, length: 4, lineStyle: { color: '#806c50' } },
     axisLabel: {
       customValues: years,
       formatter: (v: number) => `${v} ${city.get(v) ?? ''}`,
       rotate: 55,
       fontSize: 10,
-      color: '#57534e',
+      color: '#594934',
       hideOverlap: true,
     },
     splitLine: { show: false },
@@ -33,7 +33,7 @@ export function editionTooltip(editions: Ed[], fmt: (v: number | null) => string
   const city = new Map(editions.map((e) => [e.year, e.city]))
   return {
     trigger: 'axis',
-    axisPointer: { type: 'line', lineStyle: { color: '#a8a29e' } },
+    axisPointer: { type: 'line', lineStyle: { color: '#806c50' } },
     formatter: (params) => {
       const list = (Array.isArray(params) ? params : [params]) as unknown as {
         value: [number, number | null]
@@ -49,4 +49,4 @@ export function editionTooltip(editions: Ed[], fmt: (v: number | null) => string
 }
 
 /** 系列顏色：依國家被加入的順序固定分配，不依名次重新上色 */
-export const SERIES_COLORS = ['#2a78d6', '#eb6834', '#1baf7a', '#eda100', '#e87ba4', '#008300', '#4a3aa7', '#e34948']
+export const SERIES_COLORS = ['#a8482a', '#2f6a85', '#d39a2c', '#5f7434', '#8a5478', '#5fa39b', '#6b4a2e', '#d9835f']

@@ -1,9 +1,9 @@
 import { fmt } from '../lib/data'
 
 export const MEDAL = {
-  gold: { zh: '金', color: '#d4a106' },
-  silver: { zh: '銀', color: '#9aa1ab' },
-  bronze: { zh: '銅', color: '#b0703c' },
+  gold: { zh: '金', color: '#c8921f' },
+  silver: { zh: '銀', color: '#9b9688' },
+  bronze: { zh: '銅', color: '#a0602f' },
 } as const
 
 export function Dot({ kind, className = '' }: { kind: keyof typeof MEDAL; className?: string }) {
